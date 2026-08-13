@@ -1,0 +1,7 @@
+{
+  "crons": [
+    { "path": "/api/cron/purge-pii", "schedule": "0 6 * * *" },
+    { "path": "/api/cron/retry-unsold-leads", "schedule": "0 * * * *" },
+    { "path": "/api/cron/review-requests", "schedule": "0 15 * * *" }
+  ]
+}
