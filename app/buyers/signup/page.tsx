@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createBrowserSupabaseClient } from "@/lib/supabase/browser";
 import { createBuyerProfile } from "@/actions/buyerActions";
+import { Footer } from "@/components/Footer";
 
 export default function BuyerSignupPage() {
   const router = useRouter();
@@ -75,6 +77,17 @@ export default function BuyerSignupPage() {
           </div>
         ))}
         {error && <p className="text-sm text-red-600">{error}</p>}
+        <p className="text-xs text-gray-500">
+          By creating an account, you agree to our{" "}
+          <Link href="/terms" className="text-brand">
+            Terms of Service
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" className="text-brand">
+            Privacy Policy
+          </Link>
+          .
+        </p>
         <button
           type="submit"
           disabled={submitting}
@@ -87,6 +100,7 @@ export default function BuyerSignupPage() {
         Note: your account is created immediately, but leads won't route to you until an operator
         manually verifies your license — usually within one business day.
       </p>
+      <Footer />
     </main>
   );
 }

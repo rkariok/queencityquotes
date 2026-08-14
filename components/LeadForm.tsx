@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ProgressBar } from "@/components/ProgressBar";
 import { TapSelect } from "@/components/TapSelect";
 import { Honeypot } from "@/components/Honeypot";
@@ -211,9 +212,17 @@ export function LeadForm({
               className="mt-1"
             />
             <span>
-              By submitting, you agree to be contacted by the matched contractor via phone, text,
-              and email about your project, including by automated means. Message/data rates may
-              apply. Consent is not a condition of purchase.
+              By submitting, you agree to our{" "}
+              <Link href="/terms" className="underline" target="_blank">
+                Terms
+              </Link>{" "}
+              and{" "}
+              <Link href="/privacy" className="underline" target="_blank">
+                Privacy Policy
+              </Link>
+              , and to be contacted by the matched contractor via phone, text, and email about
+              your project, including by automated means. Message/data rates may apply. Consent is
+              not a condition of purchase.
             </span>
           </label>
 

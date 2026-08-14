@@ -4,7 +4,15 @@ import { TOWNS } from "@/lib/domain/towns";
 const BASE_URL = "https://queencityquotes.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["/", "/fencing", "/decks-patios", "/flooring", "/for-contractors"].map(
+  const staticRoutes = [
+    "/",
+    "/fencing",
+    "/decks-patios",
+    "/flooring",
+    "/for-contractors",
+    "/terms",
+    "/privacy",
+  ].map(
     (path) => ({
       url: `${BASE_URL}${path}`,
       lastModified: new Date(),

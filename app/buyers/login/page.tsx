@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserSupabaseClient } from "@/lib/supabase/browser";
+import { Footer } from "@/components/Footer";
 
 export default function BuyerLoginPage() {
   const router = useRouter();
@@ -58,6 +59,7 @@ export default function BuyerLoginPage() {
           {submitting ? "Logging in…" : "Log in"}
         </button>
       </form>
+      <Footer />
     </main>
   );
 }

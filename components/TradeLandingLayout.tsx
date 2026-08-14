@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { LeadForm, type BudgetBandOption } from "@/components/LeadForm";
+import { Footer } from "@/components/Footer";
 import { TRADES, type TradeSlug } from "@/lib/domain/trades";
 import type { Town } from "@/lib/domain/towns";
 import { SITE_NAME } from "@/app/layout";
@@ -126,6 +127,8 @@ export function TradeLandingLayout({
           </div>
         </div>
       )}
+
+      <Footer />
 
       <div className="fixed inset-x-0 bottom-0 border-t border-gray-200 bg-white p-3 shadow-lg md:hidden">
         <a

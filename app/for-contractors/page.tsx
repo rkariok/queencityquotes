@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_NAME } from "@/app/layout";
+import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Exclusive Fencing, Deck & Flooring Leads for Contractors — Charlotte, NC",
@@ -171,6 +172,8 @@ export default function ForContractorsPage() {
           Try your first lead free →
         </Link>
       </div>
+
+      <Footer />
     </main>
   );
 }
