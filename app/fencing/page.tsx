@@ -21,6 +21,10 @@ export default async function FencingPage() {
       heroSubhead="One local, licensed fencing pro — not five competing bids. Tell us about your project, get a quote from a real contractor matched to you."
       budgetBands={data.bands.map((b) => ({ label: b.band_label }))}
       townLinks={TOWNS.map((t) => ({ slug: t.slug, name: t.name }))}
+      relatedGuides={[
+        { href: "/guides/charlotte-fence-permits", label: "Do you need a fence permit in Charlotte?" },
+        { href: "/guides/hoa-rules-fencing-decks", label: "HOA rules for fences & decks" },
+      ]}
       jsonLd={{
         "@context": "https://schema.org",
         "@type": "Service",

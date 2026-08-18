@@ -16,6 +16,7 @@ export function TradeLandingLayout({
   jsonLd,
   town,
   townLinks,
+  relatedGuides,
 }: {
   tradeSlug: TradeSlug;
   heroHeadline: string;
@@ -29,6 +30,9 @@ export function TradeLandingLayout({
    * cross-linking between town pages) — only passed for trades that have
    * town pages built (fencing, for now). */
   townLinks?: { slug: string; name: string }[];
+  /** Optional links to /guides content relevant to this trade (permit
+   * rules, HOA guidance) — genuine reader value plus internal linking. */
+  relatedGuides?: { href: string; label: string }[];
 }) {
   return (
     <main className="min-h-screen bg-gray-50">
@@ -124,6 +128,23 @@ export function TradeLandingLayout({
                   {t.name}
                 </Link>
               ))}
+          </div>
+        </div>
+      )}
+
+      {relatedGuides && relatedGuides.length > 0 && (
+        <div className="border-t border-gray-200 bg-white px-4 py-8 text-center">
+          <p className="text-sm font-medium text-gray-500">Helpful reading</p>
+          <div className="mt-3 flex flex-wrap justify-center gap-3">
+            {relatedGuides.map((g) => (
+              <Link
+                key={g.href}
+                href={g.href}
+                className="rounded-full border border-gray-300 px-4 py-1.5 text-sm text-gray-700 hover:border-brand"
+              >
+                {g.label}
+              </Link>
+            ))}
           </div>
         </div>
       )}

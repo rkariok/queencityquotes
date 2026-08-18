@@ -19,6 +19,10 @@ export default async function DecksPatiosPage() {
       heroHeadline="Get a Free Deck or Patio Quote — Charlotte, NC"
       heroSubhead="One local, licensed builder — not five competing bids. Tell us about your project, get a quote from a real contractor matched to you."
       budgetBands={data.bands.map((b) => ({ label: b.band_label }))}
+      relatedGuides={[
+        { href: "/guides/charlotte-deck-permits", label: "Deck & patio permit requirements" },
+        { href: "/guides/hoa-rules-fencing-decks", label: "HOA rules for fences & decks" },
+      ]}
       jsonLd={{
         "@context": "https://schema.org",
         "@type": "Service",

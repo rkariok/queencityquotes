@@ -14,6 +14,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/buyers/login",
     "/terms",
     "/privacy",
+    "/guides/charlotte-fence-permits",
+    "/guides/charlotte-deck-permits",
+    "/guides/hoa-rules-fencing-decks",
   ].map(
     (path) => ({
       url: `${BASE_URL}${path}`,
