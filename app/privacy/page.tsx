@@ -5,7 +5,7 @@ export const metadata = {
   title: "Privacy Policy",
 };
 
-const LAST_UPDATED = "August 13, 2026";
+const LAST_UPDATED = "August 18, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -14,13 +14,9 @@ export default function PrivacyPage() {
         ← Back to {SITE_NAME}
       </Link>
       <h1 className="mt-4 text-3xl font-bold text-gray-900">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-gray-500">Last updated: {LAST_UPDATED}</p>
-
-      <div className="mt-8 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-        This is a plain-language template, not a substitute for legal advice. It has not yet been
-        reviewed by an attorney licensed in North Carolina. Do not rely on it as final until it
-        has been.
-      </div>
+      <p className="mt-2 text-sm text-gray-500">
+        Last updated: {LAST_UPDATED} · Template pending final review by an NC-licensed attorney
+      </p>
 
       <div className="prose prose-gray mt-8 max-w-none space-y-6">
         <section>
@@ -68,7 +64,8 @@ export default function PrivacyPage() {
           <p>
             <strong>Homeowner project details are shared with exactly one matched Contractor</strong>{" "}
             — never sold to multiple competing contractors, and never sold to third-party
-            marketing lists.
+            marketing lists. <strong>We do not sell personal information, and we do not share it
+            with third parties for cross-context behavioral advertising.</strong>
           </p>
           <p>We also use the following service providers, each of whom processes data on our behalf:</p>
           <ul className="list-disc pl-6">
@@ -88,7 +85,9 @@ export default function PrivacyPage() {
               and stores payment details directly; we do not store full card numbers.
             </li>
             <li>
-              <strong>Vercel</strong> — hosts the Site.
+              <strong>Vercel</strong> — hosts the Site, and provides cookieless, aggregate web
+              analytics (page-level traffic counts — not tied to your identity) via Vercel Web
+              Analytics.
             </li>
           </ul>
           <p>
@@ -133,10 +132,11 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-xl font-semibold text-gray-900">7. Cookies and tracking</h2>
           <p>
-            We do not currently use advertising cookies or third-party tracking pixels. If you
-            arrive via a marketing link, we capture standard campaign-attribution parameters
-            (UTM parameters) in the URL as part of your project request, for our own reporting
-            only.
+            We do not use advertising cookies or third-party tracking pixels. We use Vercel Web
+            Analytics, a cookieless analytics tool that reports aggregate page-visit counts and
+            cannot be used to identify or track you individually. If you arrive via a marketing
+            link, we capture standard campaign-attribution parameters (UTM parameters) in the URL
+            as part of your project request, for our own reporting only.
           </p>
         </section>
 

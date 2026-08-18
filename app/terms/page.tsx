@@ -5,7 +5,7 @@ export const metadata = {
   title: "Terms of Service",
 };
 
-const LAST_UPDATED = "August 13, 2026";
+const LAST_UPDATED = "August 18, 2026";
 
 export default function TermsPage() {
   return (
@@ -14,13 +14,9 @@ export default function TermsPage() {
         ← Back to {SITE_NAME}
       </Link>
       <h1 className="mt-4 text-3xl font-bold text-gray-900">Terms of Service</h1>
-      <p className="mt-2 text-sm text-gray-500">Last updated: {LAST_UPDATED}</p>
-
-      <div className="mt-8 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-        This is a plain-language template, not a substitute for legal advice. It has not yet been
-        reviewed by an attorney licensed in North Carolina. Do not rely on it as final until it
-        has been.
-      </div>
+      <p className="mt-2 text-sm text-gray-500">
+        Last updated: {LAST_UPDATED} · Template pending final review by an NC-licensed attorney
+      </p>
 
       <div className="prose prose-gray mt-8 max-w-none space-y-6">
         <section>
@@ -37,18 +33,21 @@ export default function TermsPage() {
         <section>
           <h2 className="text-xl font-semibold text-gray-900">2. What we are — and what we are not</h2>
           <p>
-            We are a referral and lead-matching service. We are not a contractor, we do not
-            perform, supervise, or guarantee any construction, installation, or repair work, and
-            we are not a party to any agreement between a Homeowner and a Contractor. Any contract
-            for work is solely between the Homeowner and the Contractor they choose to hire.
+            We are a referral and lead-matching service only. We do not review, vet, endorse,
+            warrant, or make any representation concerning any Contractor or the work they
+            perform. We are not a contractor, we do not perform, supervise, or guarantee any
+            construction, installation, or repair work, and we are not a party to any agreement
+            between a Homeowner and a Contractor. Any contract for work — and any payment for that
+            work — is solely between the Homeowner and the Contractor they choose to hire. We have
+            no right to control or direct the services a Contractor provides.
           </p>
           <p>
             We take a reasonable step to check that a Contractor's NC contractor license number
             appears on the NC Licensing Board for General Contractors public registry before
-            leads are routed to them. This is a threshold check, not a guarantee of a Contractor's
-            quality, licensing status at any given time, insurance, or workmanship. Homeowners
-            should independently verify a Contractor's license, insurance, and references before
-            hiring.
+            leads are routed to them. This is a threshold check at a point in time, not an
+            endorsement, certification, or guarantee of a Contractor's quality, ongoing licensing
+            status, insurance coverage, or workmanship. Homeowners should independently verify a
+            Contractor's license, insurance, and references before hiring.
           </p>
         </section>
 
@@ -60,8 +59,11 @@ export default function TermsPage() {
             services your area and trade. By submitting the form, you agree to be contacted by
             that Contractor by phone, text message, and email about your project, including by
             automated means. Message and data rates may apply. Consent to be contacted is not a
-            condition of any purchase. You may withdraw consent at any time by contacting the
-            Contractor directly or by emailing us at the address below.
+            condition of any purchase. You may revoke this consent at any time by emailing{" "}
+            <a href="mailto:support@queencityquotes.com" className="text-brand">
+              support@queencityquotes.com
+            </a>{" "}
+            with "Revoke Consent" in the subject line, or by contacting the Contractor directly.
           </p>
           <p>
             Our service to Homeowners is free. We are compensated by Contractors, who pay us per
@@ -83,7 +85,8 @@ export default function TermsPage() {
             Leads are sold exclusively — a given project request is routed to one Contractor, not
             shared or auctioned among competitors. Pricing per lead varies by trade and budget
             band and is shown in your account dashboard before you set your filters. Your first
-            two leads are provided free as an introductory offer.
+            two leads are provided free as an introductory offer. We do not guarantee any
+            particular number, frequency, or quality of leads.
           </p>
           <p>
             If you receive a lead you believe is invalid (e.g., unreachable contact information,
@@ -116,14 +119,46 @@ export default function TermsPage() {
             warranties of any kind, to the fullest extent permitted by law. We do not guarantee
             any particular number, quality, or outcome of leads or matches. To the fullest extent
             permitted by law, our total liability arising from your use of the Site is limited to
-            the amount you paid us, if any, in the three months before the claim arose. We are not
-            liable for the acts, omissions, workmanship, licensing status, or insurance coverage
-            of any Contractor.
+            the greater of (a) the amount you paid us in the three months before the claim arose,
+            or (b) $100. We are not liable for indirect, incidental, consequential, or punitive
+            damages, and we are not liable for the acts, omissions, workmanship, licensing status,
+            or insurance coverage of any Contractor.
           </p>
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-gray-900">7. Changes to these Terms</h2>
+          <h2 className="text-xl font-semibold text-gray-900">7. Indemnification</h2>
+          <p>
+            You agree to indemnify and hold {SITE_NAME} harmless from any claim, loss, or expense
+            (including reasonable attorney's fees) arising from: your violation of these Terms;
+            inaccurate information you submit; or, for Contractors, your performance of (or
+            failure to perform) any work for a Homeowner you were matched with.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold text-gray-900">8. Arbitration and class action waiver</h2>
+          <p>
+            <strong>
+              This section limits how you can bring a dispute against us — read it carefully.
+            </strong>{" "}
+            Before filing any claim, you agree to first contact us at{" "}
+            <a href="mailto:support@queencityquotes.com" className="text-brand">
+              support@queencityquotes.com
+            </a>{" "}
+            and attempt to resolve the dispute informally for at least 60 days. If that doesn't
+            resolve it, any dispute arising out of or relating to these Terms or the Site will be
+            resolved by binding individual arbitration under the American Arbitration Association's
+            rules, rather than in court, except that either party may bring an individual claim in
+            small claims court. <strong>You and {SITE_NAME} each waive any right to a jury trial or
+            to participate in a class, collective, or representative action.</strong> You may opt
+            out of this arbitration agreement by emailing support@queencityquotes.com within 30
+            days of first using the Site, with "Arbitration Opt-Out" in the subject line.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-semibold text-gray-900">9. Changes to these Terms</h2>
           <p>
             We may update these Terms from time to time. Material changes will be reflected by
             updating the "Last updated" date above. Continued use of the Site after a change means
@@ -132,7 +167,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-gray-900">8. Governing law</h2>
+          <h2 className="text-xl font-semibold text-gray-900">10. Governing law</h2>
           <p>
             These Terms are governed by the laws of the State of North Carolina, without regard to
             its conflict-of-laws principles, given the Site's service area and operations.
@@ -140,7 +175,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-semibold text-gray-900">9. Contact</h2>
+          <h2 className="text-xl font-semibold text-gray-900">11. Contact</h2>
           <p>
             Questions about these Terms? Email us at{" "}
             <a href="mailto:support@queencityquotes.com" className="text-brand">
