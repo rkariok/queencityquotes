@@ -12,14 +12,17 @@ Codebase updated to match: `SITE_NAME` in `app/layout.tsx`, `BASE_URL` in
 `app/sitemap.ts`/`app/robots.ts`, and the Resend from-address default.
 
 **Still open from this step:**
-- **Start Google Business Profile verification now** — this is the longest
-  lead time in the whole checklist (1–4 weeks by postcard) and nothing was
-  blocking it once the name was picked.
-- **Connect the domain to the Vercel project** once deployed (Vercel
-  MCP tools can do this — ask once you're ready to deploy).
-- The `tel:+17045550100` placeholder phone number in
-  `components/TradeLandingLayout.tsx` and `app/for-contractors/page.tsx`
-  still needs your real number.
+- **Google Business Profile verification — parked, not started.** Attempted
+  and deliberately paused: verification requires either a business video
+  (showing a physical location/equipment we don't have) or a live-mode
+  Stripe-style identity step, neither of which fit a home-based, pre-LLC
+  operator. Revisit once the LLC exists and there's a cleaner path to verify.
+- **Domain connected to Vercel** — DONE. `queencityquotes.com` is live in
+  production (git-linked, auto-deploys on push to `main`).
+- **Phone number** — the `tel:` placeholder was removed rather than
+  replaced. The site currently runs form-only (no phone CTA) while it's in
+  a passive/no-active-promotion phase; revisit once ready to field real
+  calls.
 - The Supabase project is still internally named `piedmont-leads` — cosmetic
   only, doesn't affect anything functional, rename later if you want.
 
@@ -30,13 +33,29 @@ liability shield: TCPA carries $500–1,500 statutory damages *per violation*,
 and without an entity that exposure attaches to you personally. Do this
 before the first real lead is captured, not after.
 
-## 3. ToS + Privacy Policy
+## 3. ToS + Privacy Policy — DONE (template, needs attorney review)
 
 Legally required before collecting any real PII or processing any payment
-— not best practice, a hard floor (FTC Act Section 5). A template + a light
-attorney review is enough for the pilot; budget ~$300–600.
+— not best practice, a hard floor (FTC Act Section 5). Live at `/terms` and
+`/privacy`, linked from the site footer and the lead-form/buyer-signup
+consent checkboxes. **Still a template** — has not been reviewed by an
+attorney licensed in NC yet; budget ~$300–600 for a light review before
+relying on it beyond the current low-volume pilot. `privacy@` and
+`support@queencityquotes.com`, referenced in both documents, are not yet
+live inboxes — set those up (e.g. Google Workspace, or forward the domain's
+inbound mail) before real traffic arrives.
 
-## 4. Stripe account (after the LLC exists)
+## 4. Stripe account — sandbox done, live activation still pending the LLC
+
+Sandbox/test-mode account created ("Queen City Quotes sandbox"), with a
+webhook endpoint already configured against
+`https://queencityquotes.com/api/webhooks/stripe` subscribed to the 5 events
+below. Test-mode `STRIPE_PUBLISHABLE_KEY`/`STRIPE_SECRET_KEY`/
+`STRIPE_WEBHOOK_SECRET` still need to be added to Vercel's env vars if you
+want to test-charge locally — not done yet since no real payment flow is
+being exercised during the current passive-SEO-test phase. Live activation
+(entering your SSN/bank details) was deliberately deferred until the LLC
+exists, per the liability discussion in step 2.
 
 1. Create the account at stripe.com, using your LLC's EIN.
 2. Get your **secret key**, **publishable key** from the dashboard.
@@ -53,10 +72,17 @@ attorney review is enough for the pilot; budget ~$300–600.
    `STRIPE_PUBLISHABLE_KEY` is set (the plumbing is wired, the card-entry UI
    is the one piece intentionally stubbed since it needs a real key to test).
 
-## 5. Twilio account + A2P 10DLC registration
+## 5. Twilio account + A2P 10DLC registration — account exists, blocked on a phone number
 
 **Start this early — it has a 1-2 week carrier-approval lead time, and until
 it's approved, every SMS send fails (Twilio error 30034), not just degrades.**
+
+Trial account created. Buying a trial phone number hit a wall: Twilio's
+current console requires a Compliance Profile (personal identity
+info — name/email/phone, no SSN at this tier) before a trial account can
+purchase a number at all. Parked for the same reason as GBP/Stripe-live —
+not worth the friction during the passive-SEO-test phase. Revisit once
+there's real traffic to justify SMS notifications.
 
 1. Create a Twilio account, buy a phone number.
 2. Register an A2P 10DLC **Brand** (your LLC) and **Campaign** in the Twilio
@@ -149,7 +175,6 @@ don't scale past a handful of buyers without it.
 
 ## What's real but placeholder — swap before launch
 
-- **Phone number**: `tel:+17045550100` in the landing page header/sticky CTA — still the only placeholder left from step 1.
 - **GBP review link**: `GBP_REVIEW_URL` in
   `app/api/cron/review-requests/route.ts` — a fake placeholder URL until you
   have a real Google Business Profile.

@@ -44,10 +44,10 @@ export function TradeLandingLayout({
             {SITE_NAME}
           </Link>
           <a
-            href="tel:+17045550100"
+            href="#lead-form"
             className="rounded-full border border-brand px-4 py-1.5 text-sm font-semibold text-brand"
           >
-            Call now
+            Get a free quote
           </a>
         </div>
       </div>
@@ -84,7 +84,7 @@ export function TradeLandingLayout({
           </div>
         </div>
 
-        <div>
+        <div id="lead-form">
           <LeadForm tradeSlug={tradeSlug} budgetBands={budgetBands} defaultZip={town?.primaryZip} />
         </div>
       </div>
@@ -94,7 +94,7 @@ export function TradeLandingLayout({
         <p className="text-gray-600">
           Serving homeowners across the Charlotte, NC metro — {PILOT_TOWN_NAMES.join(", ")}.
         </p>
-        <a href="#top" className="mt-2 inline-block font-semibold text-brand">
+        <a href="#lead-form" className="mt-2 inline-block font-semibold text-brand">
           Get your free quote ↑
         </a>
       </div>
@@ -132,10 +132,10 @@ export function TradeLandingLayout({
 
       <div className="fixed inset-x-0 bottom-0 border-t border-gray-200 bg-white p-3 shadow-lg md:hidden">
         <a
-          href="tel:+17045550100"
+          href="#lead-form"
           className="block w-full rounded-lg bg-brand py-3 text-center font-semibold text-white"
         >
-          Call now for a free quote
+          Get your free quote
         </a>
       </div>
     </main>

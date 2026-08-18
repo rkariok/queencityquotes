@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/decks-patios",
     "/flooring",
     "/for-contractors",
+    "/buyers/signup",
+    "/buyers/login",
     "/terms",
     "/privacy",
   ].map(

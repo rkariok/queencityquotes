@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 
 // Real brand — domain queencityquotes.com registered.
@@ -11,6 +12,9 @@ export const metadata: Metadata = {
   },
   description:
     "Exclusive fencing, decks & patios, and flooring leads for homeowners and contractors in the Charlotte, NC metro.",
+  verification: {
+    google: "G8V5hhw31Yx2EfajfAuh3La6HH53kQm2yF610ReH2CA",
+  },
 };
 
 export default function RootLayout({
@@ -20,7 +24,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
